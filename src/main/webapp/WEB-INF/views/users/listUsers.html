@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список пользователей</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #c6c5c5;
+        }
+        a {
+            text-decoration: none;
+            color: #124378;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<h2>Список пользователей</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Имя и Фамилия</th>
+        <th>Email</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${listUsers}">
+        <td th:text="${user.id}"></td>
+        <td>
+            <a th:href="@{/users/show_user(id=${user.id})}"
+               th:text="${user.name} + ' ' + ${user.lastName}"></a>
+        </td>
+        <td th:text="${user.email}"></td>
+    </tr>
+    </tbody>
+</table>
+<hr/>
+<br/>
+<button>
+    <a th:href="@{/users/new}">Добавить пользователя</a>
+</button>
+</body>
+</html>
