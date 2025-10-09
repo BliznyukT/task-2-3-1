@@ -23,6 +23,6 @@
 </button>
 <hr/>
 <br/>
-<form th:method="DELETE" th:action="@{/users/delete(id=${user.id})}">
+<form th:method="POST" th:action="@{/users/delete(id=${user.id})}">
     <input type="submit" value="Удалить пользователя"/>
 </form>

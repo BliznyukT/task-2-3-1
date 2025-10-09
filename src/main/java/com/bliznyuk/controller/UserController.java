@@ -40,7 +40,7 @@ public class UserController {
         return "redirect:/users";
     }
 
-    @DeleteMapping("/delete")
+    @PostMapping("/delete")
     public String deleteUser(@RequestParam ("id") int id) {
         userService.deleteUserById(id);
         return "redirect:/users";
@@ -52,7 +52,7 @@ public class UserController {
         return "users/editUser";
     }
 
-    @PatchMapping("/")
+    @PostMapping("/")
     public String updateUser(User user) {
         userService.updateUser(user);
         return "redirect:/users";

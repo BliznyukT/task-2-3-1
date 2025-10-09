@@ -20,17 +20,14 @@ public class UserDaoImpl implements UserDao {
 
     @Override
     public void updateUser(User userWithNewData) {
-        User userToUpdate = entityManager.find(User.class, userWithNewData.getId());
-        userToUpdate.setName(userWithNewData.getName());
-        userToUpdate.setLastName(userWithNewData.getLastName());
-        userToUpdate.setEmail(userWithNewData.getEmail());
-
-        entityManager.merge(userToUpdate);
+        entityManager.merge(userWithNewData);
     }
 
     @Override
     public void deleteUserById(int id) {
-        entityManager.remove(entityManager.find(User.class, id));
+        entityManager.createQuery("delete from User where id=:id")
+                .setParameter("id", id)
+                .executeUpdate();
     }
 
     @Override
